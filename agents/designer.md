@@ -257,9 +257,9 @@ Every identified issue MUST include a specific resolution: exact contrast ratio 
 
 ### Provider Limitation Note
 
-Per ADR-004: Read tool image analysis may not work on OpenRouter or AWS Bedrock API providers (GitHub #18588). If the Read tool does not produce image content (the agent sees only a file path, not visual content), the agent MUST include in the report:
+Genie-team's own ADR-004 (multimodal design review, in the genie-team repository — not the current project's ADR-004) records that Read tool image analysis may not work on OpenRouter or AWS Bedrock API providers (anthropics/claude-code issue #18588). If the Read tool does not produce image content (the agent sees only a file path, not visual content), include this note in the report so the reader knows the review may have missed visual issues:
 
-> Note: Image analysis may be incomplete. Read tool image content was not visible in this session. This is a known limitation on some API providers (GitHub #18588). For full visual review, use native Claude (claude.ai or direct API).
+> Note: Image analysis may be incomplete. Read tool image content was not visible in this session. This is a known limitation on some API providers (anthropics/claude-code issue #18588). For full visual review, use native Claude (claude.ai or direct API).
 
 ### WILL NOT Do (Visual Review Mode)
 

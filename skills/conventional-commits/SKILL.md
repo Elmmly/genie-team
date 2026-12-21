@@ -17,8 +17,12 @@ Optional body explaining what and why (not how).
 
 Refs: #issue or docs/backlog/item.md (if applicable)
 
-Co-Authored-By: Claude <noreply@anthropic.com>
+{attribution trailer}
 ```
+
+End the message with the attribution trailer defined in the `/commit` command's
+Commit Message Format. It lives in that one place so the command, this skill and
+autonomous runs can't drift apart.
 
 ## Commit Types
 
@@ -87,11 +91,11 @@ git commit -m "$(cat <<'EOF'
 feat(scope): description
 
 Body text here.
-
-Co-Authored-By: Claude <noreply@anthropic.com>
 EOF
 )"
 ```
+
+Append the attribution trailer (see Format above) before the closing `EOF`.
 
 ## Safety Rules
 

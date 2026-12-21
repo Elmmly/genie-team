@@ -6,7 +6,7 @@ allowed-tools: Read, Write, Edit, Bash(npm test*), Bash(npm run test*), Bash(npx
 
 # TDD Discipline
 
-You MUST follow strict test-first development. This is NOT optional.
+Write tests before implementation, every time. A test written first defines the behavior and proves it was missing; a test written after only confirms whatever the code already does.
 
 ## The Cycle
 
@@ -16,13 +16,13 @@ RED → GREEN → REFACTOR → (repeat)
 
 ## Phase 1: RED (Write Failing Tests)
 
-Write ALL tests BEFORE any implementation code.
+Write all the tests for the change before any implementation code.
 
 **Requirements:**
 - Tests define expected behavior from requirements/design
 - Use Arrange-Act-Assert (AAA) pattern
-- Run tests and CONFIRM they fail
-- Do NOT write implementation during this phase
+- Run the tests and confirm they fail, so you know each one can detect the missing behavior
+- Leave implementation for the next phase
 
 **AAA Pattern by Language:**
 
@@ -118,6 +118,19 @@ val result = authService.validateAccess(request)
 assertThat(result.allowed).isTrue()
 ```
 
+**Elixir (ExUnit):**
+```elixir
+# Arrange
+user = create_test_user(role: :admin)
+request = mock_request(user_id: user.id)
+
+# Act
+result = AuthService.validate_access(request)
+
+# Assert
+assert {:ok, %{allowed: true, role: :admin}} = result
+```
+
 **AAA Rules:**
 - Separate phases with blank lines
 - One action per test
@@ -126,28 +139,28 @@ assertThat(result.allowed).isTrue()
 
 ## Phase 2: GREEN (Minimal Implementation)
 
-ONLY after tests are confirmed failing:
+Once the tests are confirmed failing:
 
 - Write minimal code to pass tests
-- Do NOT modify tests to make them pass
-- If a test is wrong, STOP and ask — never "fix" the test
+- Change the implementation, not the tests: a test edited until it passes no longer checks the requirement
+- If a test itself looks wrong, stop and flag it rather than editing it
 - Focus on green, not perfect
 
 ## Phase 3: REFACTOR (Clean Up)
 
-ONLY after all tests pass:
+Once all tests pass:
 
 - Improve code quality
-- Tests MUST stay green
+- Keep the tests green; a refactor changes structure, not behavior
 - If tests fail, revert and retry
 
 ## Anti-Patterns to Catch
 
 | Pattern | Response |
 |---------|----------|
-| Writing implementation first | STOP — write tests first |
-| Modifying tests to pass | STOP — fix implementation instead |
-| Skipping the red phase | STOP — run tests, confirm failure |
+| Writing implementation first | Stop and write the tests first |
+| Modifying tests to pass | Stop and fix the implementation instead |
+| Skipping the red phase | Stop, run the tests, and confirm they fail |
 | Complex test setup | Simplify — tests should be readable |
 
 ## Output Format

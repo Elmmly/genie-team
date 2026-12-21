@@ -18,19 +18,20 @@ Write implementation to pass existing tests (TDD Green phase). Tests must alread
 
 ## Prerequisites
 
-- Failing tests MUST already exist (from `/deliver:tests` or manual creation)
-- If no tests exist, STOP and instruct user to run `/deliver:tests` first
+- Failing tests already exist (from `/deliver:tests` or manual creation); they are the specification this command implements against
+- If no tests exist, stop and tell the user to run `/deliver:tests` first
 
 ---
 
-## Constraints (CRITICAL)
+## Constraints
 
-YOU MUST follow these constraints exactly:
+The tests were reviewed by a person before this command ran; they define what "done"
+means. Changing them here would quietly change the requirement, so:
 
-1. **ONLY write implementation code** - Do NOT modify test files
-2. **Make tests pass** - Write minimal code to turn tests green
-3. **Do NOT modify tests** - If a test seems wrong, STOP and escalate
-4. **Minimal implementation** - No gold plating, no extra features
+1. **Write implementation code only** - leave the test files as they are
+2. **Make tests pass** - write minimal code to turn tests green
+3. **Don't modify tests** - if a test seems wrong, stop and escalate rather than editing it
+4. **Minimal implementation** - no gold plating, no extra features
 
 **Forbidden Actions:**
 - Modifying test files

@@ -85,7 +85,7 @@ Before writing any free-form tests, perform the spec-to-stub mapping pass to pro
    | Ruby (rspec) | `# ac_id: AC-1` |
 
 3. **After all AC stubs are written**, continue with edge-case tests.
-   For each AC stub, add at least one edge-case or boundary test that is not directly stated in the AC description. The final test file MUST contain more tests than the number of ACs.
+   Every AC needs at least one test. Add edge-case or boundary tests where they matter — inputs, states or failure modes the AC implies but doesn't state — rather than to reach a count; a filler test adds maintenance without checking anything.
 
 4. **Large spec guard:** If AC count exceeds 10, group related ACs into describe/class blocks by theme (e.g., "Model Configuration", "Output Format") rather than individual top-level functions.
 

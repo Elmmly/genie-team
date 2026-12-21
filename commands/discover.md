@@ -149,7 +149,7 @@ After discovery:
 
 ## Workshop Mode (`--workshop`)
 
-**MANDATORY: When `$ARGUMENTS` contains `--workshop`, you MUST follow the interactive workshop phases below instead of producing a batch Opportunity Snapshot. The final output is identical — an Opportunity Snapshot saved to `docs/analysis/` — but the user participates in key discovery decisions along the way.**
+**When `$ARGUMENTS` contains `--workshop`, follow the interactive workshop phases below instead of producing a batch Opportunity Snapshot; the user asked to take part in the decisions. The final output is identical — an Opportunity Snapshot saved to `docs/analysis/` — but the user participates in key discovery decisions along the way.**
 
 When `$ARGUMENTS` does NOT contain `--workshop`, ignore this entire section and follow the standard batch flow above.
 
@@ -157,7 +157,7 @@ When `$ARGUMENTS` does NOT contain `--workshop`, ignore this entire section and 
 
 ### Workshop Phase 1: Landscape Scan
 
-**MANDATORY: You MUST produce a viewable HTML artifact. Do NOT describe the landscape in a text table.**
+**Produce a viewable HTML artifact rather than describing the landscape in text.** In a workshop the user decides by comparing and reacting, which a rendered page supports and a text table doesn't.
 
 Build deep empathy for the problem space — who are the people, what are they trying to accomplish, what exists today, and what forces shape their world. Go beyond surface-level market data to understand the emotional and functional reality of the people involved.
 
@@ -169,7 +169,7 @@ Build deep empathy for the problem space — who are the people, what are they t
 
    **File path:** `{scratchpad}/workshop/landscape-scan.html`
 
-   The HTML file MUST be self-contained (inline CSS, no external dependencies) and show a **four-section landscape map**:
+   The HTML file needs to be self-contained (inline CSS, no external dependencies) and show a **four-section landscape map**:
 
    - **Section 1: People & Jobs** — User segments with their jobs-to-be-done. Each as a card with:
      - Segment name
@@ -197,7 +197,7 @@ Build deep empathy for the problem space — who are the people, what are they t
 
 ### Workshop Phase 2: Opportunity Mapping
 
-**MANDATORY: You MUST produce a viewable HTML artifact. Do NOT describe the opportunity tree in a text table.**
+**Produce a viewable HTML artifact rather than describing the opportunity tree in text.** In a workshop the user decides by comparing and reacting, which a rendered page supports and a text table doesn't.
 
 Organize the landscape findings into an opportunity tree — desired outcomes at the top, opportunities (problem spaces) branching below. Start broad: generate a wide field of opportunities, then help the user converge on the most promising areas.
 
@@ -211,7 +211,7 @@ Organize the landscape findings into an opportunity tree — desired outcomes at
 
    **File path:** `{scratchpad}/workshop/opportunity-tree.html`
 
-   The HTML file MUST be self-contained (inline CSS) and show a **hierarchical tree visualization**:
+   The HTML file needs to be self-contained (inline CSS) and show a **hierarchical tree visualization**:
 
    - **Root:** The overarching discovery topic
    - **Level 1:** Desired outcomes (2-4 outcomes, each as a colored header bar)
@@ -239,7 +239,7 @@ Organize the landscape findings into an opportunity tree — desired outcomes at
 
 ### Workshop Phase 3: Assumption Surfacing
 
-**MANDATORY: You MUST produce a viewable HTML artifact. Do NOT describe assumptions in a text table.**
+**Produce a viewable HTML artifact rather than describing assumptions in text.** In a workshop the user decides by comparing and reacting, which a rendered page supports and a text table doesn't.
 
 For the opportunities in the approved tree, surface the assumptions that underpin them and rank by risk. Every opportunity rests on assumptions — this phase makes them explicit so the team knows what to test first. Organize assumptions into four product risk categories to ensure discovery doesn't fixate on one dimension.
 
@@ -256,7 +256,7 @@ For the opportunities in the approved tree, surface the assumptions that underpi
 
    **File path:** `{scratchpad}/workshop/assumption-matrix.html`
 
-   The HTML file MUST be self-contained (inline CSS) and show a **two-axis risk matrix**:
+   The HTML file needs to be self-contained (inline CSS) and show a **two-axis risk matrix**:
 
    - **X-axis:** Evidence level (Missing → Weak → Moderate → Strong, left to right)
    - **Y-axis:** Impact if wrong (High → Medium → Low, top to bottom)
@@ -284,7 +284,7 @@ For the opportunities in the approved tree, surface the assumptions that underpi
 
 ### Workshop Phase 4: Evidence Plan
 
-**MANDATORY: You MUST produce a viewable HTML artifact. Do NOT describe the evidence plan in a text table.**
+**Produce a viewable HTML artifact rather than describing the evidence plan in text.** In a workshop the user decides by comparing and reacting, which a rendered page supports and a text table doesn't.
 
 For the highest-risk assumptions ("Test First" zone), design the cheapest, fastest experiments to learn. Bias toward experiments that produce real evidence quickly — the fastest path to evidence wins. Match discovery techniques to risk type.
 
@@ -301,7 +301,7 @@ For the highest-risk assumptions ("Test First" zone), design the cheapest, faste
 
    **File path:** `{scratchpad}/workshop/evidence-plan.html`
 
-   The HTML file MUST be self-contained (inline CSS) and show a **card-per-assumption layout**:
+   The HTML file needs to be self-contained (inline CSS) and show a **card-per-assumption layout**:
 
    - **"This Week" callout** at the top of the page listing the 2-3 experiments that could start immediately (Quick effort, highest risk reduction)
    - Each assumption gets a full-width card with:

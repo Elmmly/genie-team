@@ -99,7 +99,7 @@ Produces a **Review Document** with clear verdict:
 
 ---
 
-## Adversarial Security Pass (MANDATORY)
+## Adversarial Security Pass
 
 Every `/discern` review includes an adversarial security pass as a distinct
 section of the review document — not a checkbox, an attack attempt. Assume

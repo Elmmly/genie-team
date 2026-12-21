@@ -43,6 +43,9 @@ Create a conventional commit for completed work after review approval.
 
 ## Commit Message Format
 
+The trailer at the end of this format is the one place genie commit attribution is
+defined; the autonomous-execution rule and the `conventional-commits` skill point here.
+
 ```
 type(scope): concise description (imperative, <50 chars)
 

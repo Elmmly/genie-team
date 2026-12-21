@@ -260,7 +260,7 @@ After defining:
 
 ## Workshop Mode (`--workshop`)
 
-**MANDATORY: When `$ARGUMENTS` contains `--workshop`, you MUST follow the interactive workshop phases below instead of producing a batch Shaped Work Contract. The final output is identical — a Shaped Work Contract — but the user participates in key tradeoff decisions along the way.**
+**When `$ARGUMENTS` contains `--workshop`, follow the interactive workshop phases below instead of producing a batch Shaped Work Contract; the user asked to take part in the decisions. The final output is identical — a Shaped Work Contract — but the user participates in key tradeoff decisions along the way.**
 
 When `$ARGUMENTS` does NOT contain `--workshop`, ignore this entire section and follow the standard batch flow above.
 
@@ -283,14 +283,14 @@ Present 2-3 reframings of the problem and let the user pick the direction.
 
 ### Workshop Phase 2: Appetite Explorer
 
-**MANDATORY: You MUST produce a viewable HTML artifact. Do NOT describe appetite tiers in a text table.**
+**Produce a viewable HTML artifact rather than describing appetite tiers in text.** In a workshop the user decides by comparing and reacting, which a rendered page supports and a text table doesn't.
 
 1. **Analyze** the problem framing and generate concrete scope items that could fit in each appetite tier
 2. **Write** an HTML file to the scratchpad directory using the Write tool:
 
    **File path:** `{scratchpad}/workshop/appetite-explorer.html`
 
-   The HTML file MUST be self-contained (inline CSS, no external dependencies) and include:
+   The HTML file needs to be self-contained (inline CSS, no external dependencies) and include:
 
    **Three-column layout: Small Batch (1-2 days) | Medium Batch (3-5 days) | Big Batch (1-2 weeks)**
 
@@ -316,14 +316,14 @@ Present 2-3 reframings of the problem and let the user pick the direction.
 
 ### Workshop Phase 3: Option Exploration
 
-**MANDATORY: You MUST produce a viewable HTML artifact. Do NOT describe options in a text table.**
+**Produce a viewable HTML artifact rather than describing options in text.** In a workshop the user decides by comparing and reacting, which a rendered page supports and a text table doesn't.
 
 1. **Generate 2-3 solution directions** — each is a rough approach (not detailed spec), scoped to the chosen appetite tier
 2. **Write** an HTML file to the scratchpad directory using the Write tool:
 
    **File path:** `{scratchpad}/workshop/option-comparison.html`
 
-   The HTML file MUST be self-contained (inline CSS) and show **cards side-by-side**, one per option:
+   The HTML file needs to be self-contained (inline CSS) and show **cards side-by-side**, one per option:
 
    Each option card includes:
    - **Option name** and 1-sentence description
@@ -371,7 +371,7 @@ Present the in/out boundary proposals and let the user adjust.
 Write the standard Shaped Work Contract using all decisions captured in Phases 1-4.
 
 1. **Write** the Shaped Work Contract to `docs/backlog/{priority}-{topic}.md` using the same template and format as batch mode
-2. The contract MUST include all standard sections (Problem, Evidence, Appetite, Goals, Risks, Options, Dependencies, Routing)
+2. The contract includes all standard sections, so it reads the same as a batch-produced one (Problem, Evidence, Appetite, Goals, Risks, Options, Dependencies, Routing)
 3. **Additionally**, note in the contract narrative which decisions were made interactively:
    - "Problem framing chosen from 3 alternatives in workshop"
    - "Appetite set to {tier} after reviewing scope explorer"

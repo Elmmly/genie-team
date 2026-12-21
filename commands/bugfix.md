@@ -18,7 +18,7 @@ Quick bug fix workflow: light shape → deliver → discern.
 ```
 /bugfix "login fails for SSO users"
     │
-    ├─→ Root-Cause Protocol (MANDATORY opening — see below)
+    ├─→ Root-Cause Protocol (always the opening step — see below)
     │   └─→ Reproduce and state the reproduction
     │   └─→ Environment cause or code cause?
     │   └─→ Architectural root cause vs proximate symptom?
@@ -42,7 +42,7 @@ Quick bug fix workflow: light shape → deliver → discern.
 
 ---
 
-## Root-Cause Protocol (MANDATORY opening)
+## Root-Cause Protocol
 
 Every `/bugfix` — including `--urgent` — opens with the `debugging` skill's
 protocol. Load that skill and follow it. Before writing ANY code:

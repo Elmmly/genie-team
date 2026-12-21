@@ -162,7 +162,7 @@ For CLI tools or prompt-based systems, specify the execution model:
 |-----|------|
 | "Prompts" | "Markdown prompt templates" |
 | "Commands" | "Claude Code slash commands" |
-| "AI" | "Claude API (claude-3-opus)" |
+| "AI" | "Claude API (Messages API via the Anthropic SDK)" |
 
 ---
 

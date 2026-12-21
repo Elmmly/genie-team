@@ -23,33 +23,24 @@ If none of these signals are present, use PR mode.
   - Examples: `genie/P1-auth-improvements-deliver`, `genie/P2-search-redesign-design`
   - Always branch from the default branch (main/master)
   - One branch per backlog item per phase
-- Create a PR for code changes (never push directly to default branch)
+- Create a PR for code changes rather than pushing to the default branch, so a person reviews the change before it lands
 - PR title: conventional commit format matching the primary change
 - PR body: reference the backlog item path and acceptance criteria status
-- Request review from the user or team (do not auto-merge)
+- Request review from the user or team and leave the merge to them; auto-merging skips that review
 
 ### Trunk-Based Mode
 
 - Commit directly to the default branch (main/master)
 - No feature branches, no PRs
 - Keep commits small and self-contained (one logical change per commit)
-- All commits must pass existing tests before push
+- Run the existing tests before each push; with no PR in between, they are the only gate before the default branch
 
 ## Commit Attribution
 
-All commits from genie execution include:
-
-```
-type(scope): description
-
-Context from backlog item.
-
-Refs: docs/backlog/{item}.md
-
-Co-Authored-By: {Genie Name} <noreply@anthropic.com>
-```
-
-Where `{Genie Name}` is the active genie (e.g., "Crafter", "Architect").
+Commits from genie execution use the conventional-commit format of the `/commit` command,
+with a `Refs: docs/backlog/{item}.md` line when there is a backlog item. The attribution
+trailer is defined only in `/commit`, so autonomous runs, the command and the
+`conventional-commits` skill can't drift apart.
 
 ## Workspace Boundaries
 
@@ -74,13 +65,14 @@ git_common="$(git rev-parse --git-common-dir)"
 
 ### Safety Rules
 
-- NEVER force-push or delete a branch checked out in another worktree
-  (run `git worktree list` before destructive branch operations)
-- NEVER modify files outside the current worktree directory
-- Be aware that `main`/`master` is likely checked out in the main worktree —
-  do not reset, rebase, or force-push it
-- Do NOT attempt to check out a branch that another worktree is using
-  (git enforces this, but genies should not retry or work around the error)
+- Don't force-push or delete a branch that is checked out in another worktree; that
+  session's work would be lost. Run `git worktree list` before destructive branch operations.
+- Only modify files inside the current worktree directory; other worktrees belong to
+  other sessions.
+- `main`/`master` is likely checked out in the main worktree, so don't reset, rebase or
+  force-push it.
+- Don't check out a branch another worktree is using. Git refuses this anyway; if it does,
+  don't retry or work around the error, because the branch is in use by another session.
 - Treat merge conflicts from parallel worktree merges as expected —
   resolve them, don't force-overwrite
 
