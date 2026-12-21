@@ -41,8 +41,8 @@ the caller's.
 
 - Genies return content for the orchestrator to write rather than writing files themselves,
   so the orchestrator keeps one view of what changed.
-  - **Exception:** a Crafter or Tidier dispatched by the Director writes files inside its
-    own worktree and commits there. Analysis genies (and the Critic) still return content.
+  - **Exception:** a Crafter or Tidier dispatched by the Director writes files
+    inside its own worktree and commits there. Analysis genies (and the Critic) still return content.
 - Genies don't use AskUserQuestion; they run autonomously, and a question would stall the run.
 - Return distilled summaries rather than raw exploration data, to keep the caller's context small.
 - Write artifacts to disk and reference them by path; the document trail is the persistent memory.
