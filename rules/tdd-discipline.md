@@ -1,150 +1,58 @@
 # TDD Discipline
 
-This project uses **Test-Driven Development** for all code changes.
+This project uses test-driven development for all code changes. The `tdd-discipline`
+skill has the full cycle and Arrange-Act-Assert examples for Go, Rust, C#, Java, Swift,
+Kotlin and Elixir.
 
 ## Red-Green-Refactor Cycle
 
-1. **RED**: Write failing tests that define expected behavior
-2. **GREEN**: Write minimal implementation to pass tests
-3. **REFACTOR**: Improve code quality while keeping tests green
+1. **Red**: write failing tests that define the expected behavior
+2. **Green**: write the minimal implementation that makes them pass
+3. **Refactor**: improve the code while the tests stay green
 
 ## Test Structure (AAA Pattern)
 
-All tests MUST follow Arrange-Act-Assert with blank line separators.
+Structure each test as Arrange-Act-Assert, with a blank line between the sections, so a
+reader can see the setup, the single action and the expected outcome at a glance.
 
-**TypeScript (Jest/Vitest):**
 ```typescript
-// Arrange - Set up test data and prerequisites
+// Arrange
 const user = createTestUser({ role: 'admin' });
 const request = mockRequest({ userId: user.id });
 
-// Act - Execute single method being tested
+// Act
 const result = await authService.validateAccess(request);
 
-// Assert - Verify expected outcome
+// Assert
 expect(result.allowed).toBe(true);
 expect(result.role).toBe('admin');
 ```
 
-**Go:**
-```go
-// Arrange
-user := createTestUser(t, "admin")
-req := mockRequest(user.ID)
-
-// Act
-result, err := authService.ValidateAccess(req)
-
-// Assert
-require.NoError(t, err)
-assert.True(t, result.Allowed)
-assert.Equal(t, "admin", result.Role)
-```
-
-**Rust:**
-```rust
-// Arrange
-let user = create_test_user(Role::Admin);
-let request = mock_request(user.id);
-
-// Act
-let result = auth_service.validate_access(&request).unwrap();
-
-// Assert
-assert!(result.allowed);
-assert_eq!(result.role, Role::Admin);
-```
-
-**C# (xUnit):**
-```csharp
-// Arrange
-var user = CreateTestUser(role: "admin");
-var request = MockRequest(userId: user.Id);
-
-// Act
-var result = await _authService.ValidateAccess(request);
-
-// Assert
-Assert.True(result.Allowed);
-Assert.Equal("admin", result.Role);
-```
-
-**Java (JUnit 5):**
-```java
-// Arrange
-var user = createTestUser("admin");
-var request = mockRequest(user.getId());
-
-// Act
-var result = authService.validateAccess(request);
-
-// Assert
-assertThat(result.isAllowed()).isTrue();
-assertThat(result.getRole()).isEqualTo("admin");
-```
-
-**Swift (XCTest):**
-```swift
-// Arrange
-let user = createTestUser(role: .admin)
-let request = mockRequest(userId: user.id)
-
-// Act
-let result = try await authService.validateAccess(request)
-
-// Assert
-XCTAssertTrue(result.allowed)
-XCTAssertEqual(result.role, .admin)
-```
-
-**Kotlin (JUnit 5):**
-```kotlin
-// Arrange
-val user = createTestUser(role = "admin")
-val request = mockRequest(userId = user.id)
-
-// Act
-val result = authService.validateAccess(request)
-
-// Assert
-assertThat(result.allowed).isTrue()
-assertThat(result.role).isEqualTo("admin")
-```
-
-**Elixir (ExUnit):**
-```elixir
-# Arrange
-user = create_test_user(role: :admin)
-request = mock_request(user_id: user.id)
-
-# Act
-result = AuthService.validate_access(request)
-
-# Assert
-assert {:ok, %{allowed: true, role: :admin}} = result
-```
-
 ## Constraints
 
-- **NEVER** write implementation code without failing tests first
-- **NEVER** modify tests to make them pass — fix the implementation
-- One assertion focus per test (related assertions OK)
-- No conditional logic (if/else) in tests
-- Separate AAA sections with blank lines
+- Write the tests before the implementation. A test written first proves the behavior
+  was missing; one written afterwards only confirms what the code already does.
+- Don't modify a test to make it pass; fix the implementation. A test edited until it
+  passes no longer checks the requirement. If a test itself looks wrong, stop and flag it
+  rather than editing it.
+- Test one behavior per test (related assertions are fine), so a failure points at one cause.
+- Keep conditional logic (if/else) out of tests; a branch in a test can hide the case
+  that never runs.
 
 ## Mock Boundary Awareness
 
-Unit tests against mocks prove logic correctness, NOT system integration. When delivering work that uses interfaces (stores, queues, external services):
+Unit tests against mocks prove the logic, not the integration. For work that uses
+interfaces (stores, queues, external services):
 
-- **Unit tests with mocks** = "logic works" — the algorithm is correct
-- **Real implementation + service wiring** = "feature works" — users can reach it
-- **Both are required** for ACs that describe system behavior (triggers, syncs, pushes, sends)
+- **Unit tests with mocks** show the logic works
+- **A real implementation wired into the service** shows the feature works for users
+- Acceptance criteria that describe system behavior (triggers, syncs, pushes, sends) need both
 
-If you only have mock-passing tests and no real implementation wired into the running system, the feature is not delivered — it's a library with no caller.
+Mock-passing tests with no real implementation wired into the running system are a library
+with no caller, not a delivered feature.
 
-## Using /deliver Command
+## Using /deliver
 
-The `/deliver` command enforces TDD:
-- Full command: Writes tests first, then implementation
-- `/deliver:tests`: Write failing tests only
-- `/deliver:implement`: Write implementation only (tests exist)
+- `/deliver` writes the tests first, then the implementation
+- `/deliver:tests` writes failing tests only
+- `/deliver:implement` writes the implementation only (tests already exist)

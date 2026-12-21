@@ -387,6 +387,16 @@ install_skills() {
 install_rules() {
     local dest="$1"
     local force="$2"
+
+    # Remove rules that genie-team no longer ships (rules load into every session)
+    local legacy_rules=("mcp-integration.md" "agent-selection.md")
+    for legacy in "${legacy_rules[@]}"; do
+        if [[ -f "$dest/$legacy" ]]; then
+            rm "$dest/$legacy"
+            log_info "Removed retired rule: $legacy"
+        fi
+    done
+
     copy_dir "$SCRIPT_DIR/rules" "$dest" "$force" "rules"
 }
 

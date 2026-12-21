@@ -16,14 +16,15 @@ Write failing tests only (TDD Red phase). Use this for human-in-the-loop TDD wor
 
 ---
 
-## Constraints (CRITICAL)
+## Constraints
 
-YOU MUST follow these constraints exactly:
+This command is the red phase only; a person reviews the tests before any implementation
+is written, so:
 
-1. **ONLY write test files** - Do NOT write any implementation code
-2. **Tests MUST fail** - Run tests after writing to confirm they fail (red)
-3. **Use AAA pattern** - All tests follow Arrange-Act-Assert structure
-4. **Stop when done** - After tests are written and confirmed failing, STOP
+1. **Write test files only** - leave implementation code for `/deliver:implement`
+2. **Confirm the tests fail** - run them after writing; a test that passes before the implementation exists can't detect it
+3. **Use AAA pattern** - all tests follow Arrange-Act-Assert structure
+4. **Stop when done** - once the tests are written and confirmed failing, stop and hand back for review
 
 **Forbidden Actions:**
 - Writing to source/implementation files
@@ -53,7 +54,7 @@ YOU MUST follow these constraints exactly:
 
 ## AAA Pattern Structure
 
-All tests MUST follow Arrange-Act-Assert:
+All tests follow Arrange-Act-Assert:
 
 ```
 // Arrange - Set up test data and prerequisites
@@ -116,4 +117,4 @@ After tests written:
 - This is the RED phase of TDD
 - Human reviews tests before proceeding to implementation
 - Tests define the contract - implementation must satisfy them
-- Do NOT proceed to implementation in this command
+- Don't proceed to implementation in this command; that waits for the human review

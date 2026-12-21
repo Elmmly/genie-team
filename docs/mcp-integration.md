@@ -1,6 +1,8 @@
 # MCP Integration Opportunities
 
 Model Context Protocol (MCP) servers can extend Genie Team with external integrations.
+These are optional setup notes, not an always-on rule: none of the genies require an MCP
+server. (This file used to ship as `rules/mcp-integration.md`.)
 
 ## Recommended MCP Servers
 

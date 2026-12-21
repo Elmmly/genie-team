@@ -249,7 +249,7 @@ Do NOT update diagrams for: internal implementation changes, code refactoring wi
 
 ## Workshop Phase 1: Approach Comparison
 
-**MANDATORY: You MUST produce a viewable HTML artifact. Do NOT describe architecture approaches in a text table.**
+**Produce a viewable HTML artifact rather than describing architecture approaches in text.** In a workshop the user decides by comparing and reacting, which a rendered page supports and a text table doesn't.
 
 ### Foundation Mode
 
@@ -268,7 +268,7 @@ Do NOT update diagrams for: internal implementation changes, code refactoring wi
 
    **File path:** `{scratchpad}/workshop/approach-comparison.html`
 
-   The HTML file MUST be self-contained (inline CSS, no external dependencies) and show **side-by-side approach panels**:
+   The HTML file needs to be self-contained (inline CSS, no external dependencies) and show **side-by-side approach panels**:
 
    **If C4 diagrams exist**, include a "Current Architecture" summary section at the top showing the relevant existing structure before the comparison panels.
 
@@ -325,7 +325,7 @@ Walk through each significant technical decision interactively.
 
 ## Workshop Phase 3: Interface Preview
 
-**MANDATORY: You MUST produce a viewable HTML artifact. Do NOT describe interfaces in a text/markdown code block only.**
+**Produce a viewable HTML artifact rather than describing interfaces in text.** In a workshop the user decides by comparing and reacting, which a rendered page supports and a text table doesn't.
 
 ### Foundation Mode
 
@@ -340,7 +340,7 @@ Walk through each significant technical decision interactively.
 
    **File path:** `{scratchpad}/workshop/interface-preview.html`
 
-   The HTML file MUST be self-contained (inline CSS) and show interface definitions in a **code-styled layout**:
+   The HTML file needs to be self-contained (inline CSS) and show interface definitions in a **code-styled layout**:
 
    For each component/module:
    - **Component name** as a section header
@@ -416,7 +416,7 @@ Write a workshop summary and ADRs — no Design Document (no backlog item to att
 Write the standard Design Document using all decisions captured in Phases 1-4.
 
 1. **Append** the Design Document to the backlog item before "# End of Shaped Work Contract" using the same template and format as batch mode
-2. The design MUST include all standard sections (Design Summary, Component Design, Data Design, Integration Points, Risks & Mitigations, Implementation Guidance, etc.)
+2. The design includes all standard sections, so it reads the same as a batch-produced one (Design Summary, Component Design, Data Design, Integration Points, Risks & Mitigations, Implementation Guidance, etc.)
 3. **Additionally**, note in the design narrative which decisions were made interactively:
    - "Architecture approach chosen from {N} alternatives in workshop"
    - "{N} technical decisions made interactively, {M} made autonomously"

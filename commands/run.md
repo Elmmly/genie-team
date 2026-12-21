@@ -247,15 +247,21 @@ single delivery commit.
 
 ### After /done, before /commit: Stage all artifacts
 
-2. **Stage artifacts from this session** — Use the `artifacts_written` list
-   from `.claude/session-state.md` (populated by the track-artifacts hook) to
-   determine which files to stage. For each path in the list, run `git add`.
-   Then check `git diff --name-only` for any modified tracked files not in the
-   list (e.g., files modified by build tools) and stage those too.
-   This now includes archive file moves and status updates from `/done`.
-   **Never use `git add -A` or `git add .`** — this risks staging untracked
-   files from previous sessions. If session-state.md is unavailable, fall back
-   to `git diff --name-only HEAD` for tracked changes only.
+2. **Stage artifacts from this session, by explicit path** — Use the
+   `artifacts_written` list from `.claude/session-state.md` (populated by the
+   track-artifacts hook) to determine which files to stage, and run `git add`
+   on each path. Then check `git diff --name-only` for modified tracked files
+   not in the list (e.g., files modified by build tools) and stage those by
+   path too. This includes archive file moves and status updates from `/done`.
+   If session-state.md is unavailable, fall back to `git diff --name-only HEAD`
+   for tracked changes only.
+   In every one of these steps, skip `.claude/agent-memory/`,
+   `.claude/session-state.md` and `.claude/worktrees/`: they are genie
+   working state, not project changes, even in projects that track them.
+   `.claude/` files the session deliberately produced as deliverables (for
+   example stack rules from `/arch:init`) are still staged.
+   Avoid `git add -A` and `git add .` — they sweep in untracked files from
+   other sessions and the working-state files above.
 3. **Verify nothing is left behind** — Run `git status` after staging.
    Untracked files NOT in the session's artifact list should be left unstaged
    (they belong to other sessions or are leftover artifacts).
@@ -322,7 +328,7 @@ codebase with unarchived backlog items is an incomplete lifecycle.
 
 The `genies` script runs preflight checks automatically (claude CLI, git repo, gh auth). To prepare the environment:
 
-- **Disable interactive git hooks.** Any hook that prompts for input (commitlint, linters with interactive fix mode) will hang indefinitely in headless execution. Consult your hook manager's docs for how to disable — most support an environment variable (e.g., `LEFTHOOK=0`, `HUSKY=0`, `PRE_COMMIT_ALLOW_NO_CONFIG=1`).
+- **Make interactive git hooks non-interactive.** Any hook that prompts for input (commitlint prompts, linters with an interactive fix mode) hangs indefinitely in headless execution. Switch those hooks to a non-interactive mode, or skip just those hooks (e.g., Lefthook's `LEFTHOOK_EXCLUDE=<command-or-tag>`). Variables such as `LEFTHOOK=0` or `HUSKY=0` turn off every hook, including tests and linters that may be the project's only quality gate, so use them only if you accept committing without those checks.
 - **Verify `gh auth status`** if using PR mode (the default). Trunk mode (`--trunk`) skips this.
 - **Prevent machine sleep** for long-running batches: `caffeinate -s &` on macOS.
 

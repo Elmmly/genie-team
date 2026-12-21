@@ -27,8 +27,8 @@ acceptance_criteria:
     status: met
   - id: AC-4
     description: >-
-      After the spec-to-stub mapping pass, Crafter adds edge-case tests beyond
-      the direct AC stubs; the final test file contains more tests than ACs
+      After the spec-to-stub mapping pass, every AC has at least one test, and
+      Crafter adds edge-case tests beyond the direct AC stubs where they matter
     status: met
   - id: AC-5
     description: >-
@@ -88,7 +88,7 @@ The capability is a Crafter-only enhancement (prompt instruction in `agents/craf
 | AC-1 | met | crafter.md:55-57 — Mapping pass section is first sub-step of RED phase, "one failing test stub per AC before any other test writing" |
 | AC-2 | met | crafter.md:68,77-86 — ac_id comment as first line inside test, syntax table for 6 frameworks |
 | AC-3 | met | crafter.md:69-75 — AAA skeleton with TODO in Arrange/Act, failing assertion in Assert for 4 languages |
-| AC-4 | met | crafter.md:88-89 — "add at least one edge-case... The final test file MUST contain more tests than the number of ACs" |
+| AC-4 | met | crafter.md:88 — "Every AC needs at least one test. Add edge-case or boundary tests where they matter" (reworded from the earlier "more tests than ACs" count, which filler tests could satisfy) |
 | AC-5 | met | crafter.md:93-104 — Coverage table with AC, Test Stub Name(s), Coverage Type (direct/edge-case/missing) |
 | AC-6 | met | crafter.md:59-61 — Guard clause: "No ACs found; proceeding with manual test writing" and skip mapping pass |
 | AC-7 | met | crafter.md:48,55 — Section lives under "### TDD Cycle (Mandatory)"; headless mode updated at line 223 |

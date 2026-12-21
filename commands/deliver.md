@@ -115,13 +115,14 @@ Produces:
 
 ---
 
-## TDD Discipline (MANDATORY)
+## TDD Discipline
 
-Crafter MUST follow strict test-first development. This is NOT optional.
+Crafter works test-first on every delivery. A test written first proves the behavior was
+missing; one written afterwards only confirms whatever the code already does.
 
 ### Phase 1: Red (Write Failing Tests)
 
-YOU MUST write all tests BEFORE any implementation code.
+Write all the tests for the change before any implementation code.
 
 **Spec-Driven Test Targets:**
 When a spec is loaded via `spec_ref`, use its acceptance_criteria to guide test writing:
@@ -131,10 +132,10 @@ When a spec is loaded via `spec_ref`, use its acceptance_criteria to guide test 
 
 **Constraints:**
 - Write tests that define expected behavior based on the design
-- Tests MUST use Arrange-Act-Assert (AAA) pattern
-- Run tests and CONFIRM they fail (red)
-- Do NOT write any implementation code during this phase
-- Do NOT proceed until failing tests exist
+- Tests use the Arrange-Act-Assert (AAA) pattern
+- Run the tests and confirm they fail (red), so you know each one can detect the missing behavior
+- Leave implementation code for Phase 2
+- Move on only once failing tests exist
 
 **AAA Pattern Structure:**
 ```
@@ -158,24 +159,24 @@ expect(result.role).toBe('admin');
 
 ### Phase 2: Green (Minimal Implementation)
 
-ONLY after failing tests are written and confirmed failing:
+Once the failing tests are written and confirmed failing:
 
 **Constraints:**
 - Write minimal code to make tests pass
-- Do NOT modify the tests themselves
-- If a test is wrong, STOP and escalate to user - do not "fix" the test
+- Change the implementation, not the tests: a test edited until it passes no longer checks the requirement
+- If a test itself looks wrong, stop and escalate to the user rather than editing it
 - Focus on making tests green, not on perfect code
 
 ### Phase 3: Refactor (Clean Up)
 
-ONLY after all tests pass:
+Once all tests pass:
 
 **Constraints:**
 - Improve code quality (naming, structure, duplication)
-- Tests MUST stay green throughout refactoring
+- Keep the tests green throughout; a refactor changes structure, not behavior
 - If tests fail during refactor, revert and try again
 
-### Phase 4: Wiring Check (MANDATORY for integration ACs)
+### Phase 4: Wiring Check (required for integration ACs)
 
 After all tests pass, verify that the implementation is reachable from the running system:
 
@@ -190,7 +191,7 @@ If any wiring is missing, either:
 
 **When this phase is trivial:** For pure library code, utilities, or prompt-only changes with no service bootstrap, note "Phase 4: N/A — no service wiring required" and proceed.
 
-### Phase 5: Verification Block (MANDATORY exit gate)
+### Phase 5: Verification Block (exit gate)
 
 "Implemented" is a checklist, not a claim. Before flipping the backlog
 frontmatter to `status: implemented`, append a **Verification** block to the
@@ -200,7 +201,7 @@ backlog item's Implementation section. Every line is evidence, not intention:
 ### Verification
 - **Tests:** `{exact command}` → {N} passed, {M} failed, {S} skipped
 - **Pre-existing failures:** {list failing tests that were already failing
-  before this change, or "none"} — NEVER folded into an "all green" claim
+  before this change, or "none"} — listed here, not folded into an "all green" claim
 - **Build/lint:** `{exact command(s)}` → clean | {errors}
 - **Docs updated:** {README/specs/ADRs touched, or "none required because …"}
 - **Lands as:** {git status --short summary of the files this change touches}
@@ -208,8 +209,8 @@ backlog item's Implementation section. Every line is evidence, not intention:
 
 Rules:
 - Run the commands and paste real counts — no "tests pass" without numbers.
-- If anything fails that this change caused, the status does NOT flip to
-  `implemented`; fix it or report blocked.
+- If anything this change caused fails, leave the status unchanged rather than
+  flipping it to `implemented`; fix it or report blocked.
 - Pre-existing failures are named separately so reviewers can tell inherited
   breakage from introduced breakage.
 - `/done` will refuse to archive an item whose Implementation section lacks

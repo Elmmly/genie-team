@@ -81,11 +81,11 @@ Output: Brand identity section for the brand guide.
 
 #### Phase 2: Color Exploration
 
-**MANDATORY: You MUST produce a viewable artifact for each palette option. Do NOT describe palettes in text tables.**
+**Produce a viewable artifact for each palette option rather than describing palettes in text tables.** Color is judged by eye; hex codes in a table don't let the user compare options.
 
 For each of 2-3 palette options, write an HTML file the user can open in their browser:
 
-1. **Write** `docs/brand/assets/palette-options.html` using the Write tool. The HTML file MUST:
+1. **Write** `docs/brand/assets/palette-options.html` using the Write tool. The HTML file needs to:
    - Be a self-contained HTML file (inline CSS, no external dependencies)
    - For each palette option, include TWO sections:
 
@@ -121,7 +121,7 @@ Suggest font pairings appropriate to the brand personality and audience:
 - **Body:** Font family + weight (optimize for readability)
 - **Monospace:** Font family (if developer audience)
 
-**MANDATORY: You MUST produce a viewable artifact.** Write `docs/brand/assets/typography-preview.html` using the Write tool. The HTML file MUST:
+**Produce a viewable artifact, because type pairings have to be seen at size to be judged.** Write `docs/brand/assets/typography-preview.html` using the Write tool. The HTML file needs to:
 - Be a self-contained HTML file using Google Fonts CDN (`<link>` tags) for the proposed fonts
 - Use the chosen color palette as background/foreground/accent colors
 - If multiple font pairing options are offered, show each option as a separate labeled section
@@ -147,7 +147,7 @@ Output: Typography section with font families, weights, fallback stacks, and vie
 
 #### Phase 4: Imagery Style
 
-**MANDATORY: You MUST generate 3 images — one per style. Do NOT describe styles in text — show them.**
+**Generate 3 images, one per style, rather than describing the styles in text.** The user picks an imagery direction by reacting to examples, not to adjectives.
 
 This phase requires actual image generation. Generate the same concept (relevant to the brand) in 3 different styles by calling `mcp__imagegen__image_generate_gemini` three times:
 
@@ -162,7 +162,7 @@ All three use `model: "gemini-2.5-flash-image"`. Generate ALL three images befor
 
 If image generation is not available, fall back to writing `docs/brand/assets/imagery-moodboard.html` with reference images from the web or detailed visual descriptions with color blocks showing the style direction.
 
-**Iteration loop (MANDATORY):**
+**Iteration loop (repeat until the user approves the direction; later brand work builds on it):**
 
 1. Present all three generated images to user
 2. Use AskUserQuestion: "Which style direction?" with options for each style plus "Mix / refine"
@@ -176,7 +176,7 @@ Output: Imagery guidelines with style, mood descriptors, preferred subjects, and
 
 #### Phase 5: Target Examples
 
-**MANDATORY: You MUST generate each target example image.** These are the brand's **visual north star**.
+**Generate each target example image.** These are the brand's **visual north star**, which later image work is measured against, so they need to exist as images.
 
 Generate 2-3 reference images using the finalized brand identity (colors, typography mood, imagery style) by calling `mcp__imagegen__image_generate_gemini` for each:
 
@@ -186,11 +186,11 @@ Generate 2-3 reference images using the finalized brand identity (colors, typogr
   2. **Social media banner** — `filenameHint`: `"target-social"`
   3. **Logo concept or brand mark** — `filenameHint`: `"target-logo"`
 
-Each prompt MUST include brand context: colors (hex values), mood, style, and "No text overlay unless explicitly requested."
+Include brand context in each prompt, so the image is on-brand without later correction: colors (hex values), mood, style, and "No text overlay unless explicitly requested."
 
 If image generation is not available, output the brand-augmented prompts and suggest free tools to paste them into.
 
-**Iteration loop (MANDATORY):**
+**Iteration loop (repeat until the user approves the direction; later brand work builds on it):**
 
 After generating each target example:
 1. Show the generated image to user
@@ -209,7 +209,7 @@ Output: Target examples saved with provenance.
 
 Define the brand's form language — button specs, input specs, spacing tokens, and border-radius tokens. These ensure every interactive element feels cohesive with the brand.
 
-**MANDATORY: You MUST produce a viewable artifact.** Write `docs/brand/assets/forms-preview.html` using the Write tool. The HTML file MUST:
+**Produce a viewable artifact, because form states and spacing are only reviewable when rendered.** Write `docs/brand/assets/forms-preview.html` using the Write tool. The HTML file needs to:
 - Be a self-contained HTML file (inline CSS, no external dependencies except Google Fonts CDN)
 - Use the chosen brand colors, fonts, and design language throughout
 - Show all elements on the brand's background color
@@ -224,7 +224,7 @@ Define the brand's form language — button specs, input specs, spacing tokens, 
 **Tell the user** to open: `open docs/brand/assets/forms-preview.html`
 
 **Derivation rules:**
-- Input height MUST match default button height for inline alignment
+- Input height matches the default button height, so inputs and buttons align inline
 - Border radius should be consistent between buttons and inputs
 - Focus ring uses primary color — glow intensity should match brand energy level
 - Spacing tokens should follow a consistent scale (e.g., 4px base × multiplier)
@@ -241,7 +241,7 @@ If **no**: Skip this phase entirely. No AI section in the brand guide.
 
 If **yes**: Define the visual language for AI features. The goal is to distinguish "AI is here" (static markers) from "AI is working" (animated states) through progressive visual intensity.
 
-**MANDATORY: You MUST produce a viewable artifact.** Write `docs/brand/assets/ai-elements-preview.html` using the Write tool. The HTML file MUST:
+**Produce a viewable artifact, because AI-element states (streaming, thinking, errors) are only reviewable when rendered.** Write `docs/brand/assets/ai-elements-preview.html` using the Write tool. The HTML file needs to:
 - Be a self-contained HTML file (inline CSS with `@keyframes`, no external dependencies except Google Fonts CDN)
 - Use the brand's colors and fonts
 - Include working CSS animations (not static screenshots)
@@ -301,7 +301,7 @@ Write three brand guide artifacts:
 
 **Write a rich, self-contained HTML brand guide** that consolidates all workshop decisions into a polished, browsable document. This is the primary visual reference for the brand.
 
-The HTML file MUST:
+The HTML file needs to:
 - Be **fully self-contained** (inline CSS, no external dependencies except Google Fonts CDN)
 - Use the brand's own colors, fonts, and design language throughout
 - Include CSS custom properties (`:root` variables) matching the brand's design tokens
@@ -500,7 +500,7 @@ Promote an existing brand guide from `draft` → `active`:
 
 ## Visual Output Rule
 
-**CRITICAL: Every visual phase (2-7) MUST produce a viewable artifact. Text-only tables and descriptions are NEVER acceptable for visual decisions.**
+**Every visual phase (2-7) produces a viewable artifact. Text-only tables and descriptions don't work for visual decisions, because the user needs to see an option to judge it.**
 
 The workshop uses two output strategies:
 
@@ -572,7 +572,7 @@ After brand workshop:
 
 ## Notes
 
-- **SHOW, don't describe.** Every visual phase (2-7) MUST produce viewable artifacts. Text-only tables and descriptions are NEVER acceptable for visual decisions. The user needs to SEE and REACT to visuals, not read about them.
+- **Show, don't describe.** Every visual phase (2-7) produces viewable artifacts rather than text-only tables or descriptions, because the user needs to see and react to visuals, not read about them.
 - Each phase allows iteration — if the user wants changes, regenerate the artifact
 - Flash tier is used for all image generation during workshop exploration (cost-efficient)
 - Target examples are the brand's visual north star — the standard future generations aim to match

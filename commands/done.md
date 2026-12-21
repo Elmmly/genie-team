@@ -128,7 +128,7 @@ This structure:
 
 ---
 
-## Verification Gate (MANDATORY)
+## Verification Gate
 
 Before archiving a backlog item that went through implementation
 (`status: implemented`, `reviewed`, or later), check its Implementation

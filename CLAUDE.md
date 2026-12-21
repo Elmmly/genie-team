@@ -48,5 +48,5 @@ Boundary: docs store WHAT the project knows; memory stores what each genie has L
 - This is a **prompt engineering** project — the primary artifacts are markdown files, not application code
 - `install.sh` copies commands, agents, skills, rules, hooks, and schemas to target `.claude/` directories
 - No build step — all artifacts are markdown/YAML prompt definitions
-- Image generation uses `@fastmcp-me/imagegen-mcp` with Gemini models (see `.claude/rules/mcp-integration.md`)
+- Image generation uses `@fastmcp-me/imagegen-mcp` with Gemini models (see `docs/mcp-integration.md`)
 - Always check `docs/analysis/` for spike results before starting related work
