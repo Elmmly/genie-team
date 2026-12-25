@@ -18,7 +18,7 @@ RED → GREEN → REFACTOR → (next behavior)
 
 Work in small steps because each one teaches you something about the design. Writing every test up front means guessing that design, and it tends to produce tests for cases that turn out not to matter. Add cases to the list as you find them.
 
-Some commands set their own order. `/deliver` and `/deliver:tests` write the tests for the whole change first, and `/deliver:tests` then stops so a person can review them. Follow the command when you are running one.
+`/deliver:tests` is the exception: it writes the tests for the whole change and stops, so a person can review them before any code exists. Follow its order when you are running it.
 
 ## Phase 1: RED (Write a Failing Test)
 
@@ -26,7 +26,7 @@ Some commands set their own order. `/deliver` and `/deliver:tests` write the tes
 - Use the Arrange-Act-Assert (AAA) pattern
 - Run it and confirm it fails because the behavior is missing. An import error, a typo or broken setup is not a red: fix that and run it again
 - If the code under test doesn't exist yet, add an empty stub so the test reaches its assertion. If the command you are running forbids stubs, say that the test fails only because the code is missing
-- If it passes straight away, find out why. Either the behavior already exists or the test can't detect it
+- If it passes straight away, either the behavior already exists or the test can't detect it. Break the code briefly to see the test fail, then restore it
 
 **AAA pattern**, the same in any language:
 

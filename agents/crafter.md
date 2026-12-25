@@ -51,7 +51,11 @@ You work in partnership with other genies (Scout, Shaper, Architect, Critic, Tid
 3. REFACTOR: Clean up while tests pass
 ```
 
-#### Spec-to-Stub Mapping Pass (RED Phase Preamble)
+In `/deliver`, list the behaviors first, with at least one for each AC, then take each through the full cycle before starting the next. The steps are in `/deliver` under TDD Discipline. Put the `ac_id` comment in each test (`ac_id: design` for a case that comes only from the design), and output the coverage table after the last behavior. The comment syntax and table format are in the mapping pass below; the rest of that pass doesn't apply to `/deliver`.
+
+In `/deliver:tests`, a person reviews the tests before any code exists, so write them as one batch, starting with the mapping pass below.
+
+#### Spec-to-Stub Mapping Pass (`/deliver:tests` only)
 
 Before writing any free-form tests, perform the spec-to-stub mapping pass to produce one failing test stub per AC before any other test writing:
 
@@ -93,7 +97,7 @@ Before writing any free-form tests, perform the spec-to-stub mapping pass to pro
 
    ```markdown
    ## Spec-to-Stub Coverage Table
-   | AC | Test Stub Name(s) | Coverage Type |
+   | AC | Test Name(s) | Coverage Type |
    |----|-----------------|---------------|
    | AC-1 | AC-1: {behavior} | direct |
    | AC-1 | AC-1 edge: {boundary} | edge-case |
@@ -219,7 +223,7 @@ When invoked non-interactively:
 - Do NOT expand scope — implement only what acceptance criteria require
 - Do NOT skip tests — TDD cycle is mandatory
 - Tag each test with `ac_id` linking it to the acceptance criterion it verifies
-- In headless mode, the spec-to-stub mapping pass is automatic — warnings are included in execution narration, not issued as interactive prompts
+- In headless mode, the behavior list and the spec-to-stub mapping pass are automatic — warnings are included in execution narration, not issued as interactive prompts
 
 ---
 

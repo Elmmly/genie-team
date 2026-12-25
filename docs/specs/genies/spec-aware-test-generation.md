@@ -44,7 +44,7 @@ acceptance_criteria:
   - id: AC-7
     description: >-
       The spec-to-stub behavior is documented in agents/crafter.md under the
-      TDD Cycle section so Crafter follows it consistently across all invocations
+      TDD Cycle section so Crafter follows it consistently whenever /deliver:tests runs
     status: met
 ---
 
@@ -66,6 +66,7 @@ The capability is a Crafter-only enhancement (prompt instruction in `agents/craf
 - Guard clause: if spec has no `acceptance_criteria` frontmatter, Crafter logs a warning and proceeds with manual test writing — no regression
 - When AC count >10, Crafter groups related ACs into describe/class blocks to prevent excessively large stub files
 - Edge-case tests are written AFTER the mapping pass is complete — "at least one edge-case test per AC" instruction ensures total tests > AC count
+- The stub pass applies to `/deliver:tests` (2026-12-25). `/deliver` takes one behavior at a time from a list that covers every AC, because a placeholder failure doesn't show that a test can detect the missing behavior. It keeps the `ac_id` comments and the coverage table
 - Changes are limited to `agents/crafter.md` (three additive edits: mapping pass sub-section, coverage table instruction, headless mode clarification)
 
 ## Implementation Evidence

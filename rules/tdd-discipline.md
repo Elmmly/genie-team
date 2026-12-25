@@ -5,7 +5,7 @@ the full cycle and says when to stop adding tests.
 
 ## Red-Green-Refactor Cycle
 
-Take one behavior at a time, unless a command such as `/deliver` sets its own order:
+Take one behavior at a time. Only `/deliver:tests` writes the tests as a batch, for review:
 
 1. **Red**: write a test for the behavior and see it fail because the behavior is missing,
    not because of an import error or typo
@@ -58,6 +58,6 @@ with no caller, not a delivered feature.
 
 ## Using /deliver
 
-- `/deliver` writes the tests first, then the implementation
-- `/deliver:tests` writes failing tests only
+- `/deliver` runs the full cycle for each behavior in turn
+- `/deliver:tests` writes all the failing tests, then stops for review
 - `/deliver:implement` writes the implementation only (tests already exist)
