@@ -52,7 +52,7 @@ skill's instrumentation guidance).
 
 **SPEC LOADING:**
 1. Read `spec_ref` from backlog item frontmatter
-2. If `spec_ref` is present: Read the spec file. Use its acceptance_criteria as TDD test targets in the RED phase. Each spec AC with `status: pending` should map to at least one test case.
+2. If `spec_ref` is present: Read the spec file. Use its acceptance_criteria to build the behavior list (see TDD Discipline). Each spec AC with `status: pending` should map to at least one test case.
 3. If `spec_ref` is missing: Warn and continue:
    > This backlog item has no spec_ref. Consider linking it to a persistent spec in docs/specs/{domain}/. Proceeding with backlog ACs only.
 4. If `spec_ref` points to a nonexistent file: Warn and continue:
@@ -120,22 +120,37 @@ Produces:
 Crafter works test-first on every delivery. A test written first proves the behavior was
 missing; one written afterwards only confirms whatever the code already does.
 
-### Phase 1: Red (Write Failing Tests)
+List the behaviors the change needs, then take each one through Phases 1 to 3 before
+starting the next. What one behavior teaches you about the design shapes the test for the
+one after it. Phases 4 and 5 run once, after the last behavior.
 
-Write all the tests for the change before any implementation code.
+With `--tests` or `--implement`, follow `/deliver:tests` or `/deliver:implement` instead.
+That split writes the tests as one batch so a person can review them before any code exists.
 
-**Spec-Driven Test Targets:**
-When a spec is loaded via `spec_ref`, use its acceptance_criteria to guide test writing:
-- Each spec AC with `status: pending` should have at least one corresponding test
-- Test descriptions should reference the AC id (e.g., "AC-1: should issue refresh tokens on login")
-- Spec ACs complement (not replace) the design section's implementation guidance
+### Behavior List
+
+- Give each spec AC with `status: pending` at least one behavior. If there is no spec, use
+  the backlog item's ACs
+- Add the edge cases that matter: inputs, states or failures the ACs and design imply. If one comes only from the design, label it `design` instead of borrowing an AC id
+- Start with the simplest behavior that runs through the main path
+- Add to the list as you learn. Anything outside the design is escalated, not added
+- Skip a separate test when an existing one would catch the same bug, but keep at least one
+  test for every AC. The code still has to handle the case
+
+Output the list before starting, with the AC each behavior covers.
+
+### Phase 1: Red (Write a Failing Test)
+
+Write a test for the next behavior on the list.
 
 **Constraints:**
-- Write tests that define expected behavior based on the design
+- The test defines expected behavior based on the design, which the spec ACs complement but don't replace
+- The test description references the AC id (e.g., "AC-1: should issue refresh tokens on login"), or `design` for a design-only case
 - Tests use the Arrange-Act-Assert (AAA) pattern
-- Run the tests and confirm they fail (red), so you know each one can detect the missing behavior
-- Leave implementation code for Phase 2
-- Move on only once failing tests exist
+- Run it and confirm it fails because the behavior is missing. An import error, a typo or a placeholder `fail()` doesn't show that
+- If the code under test doesn't exist yet, add an empty stub so the test reaches its assertion
+- If it passes straight away, earlier code already covers the behavior. Break that code briefly to see the test fail, then restore it. If an earlier test catches the same fault, drop the new one, unless it is the only test for an AC
+- Otherwise, move on only once the test fails because the behavior is missing
 
 **AAA Pattern Structure:**
 ```
@@ -159,22 +174,24 @@ expect(result.role).toBe('admin');
 
 ### Phase 2: Green (Minimal Implementation)
 
-Once the failing tests are written and confirmed failing:
+Once the test is confirmed failing:
 
 **Constraints:**
-- Write minimal code to make tests pass
+- Write minimal code to make the test pass, and nothing for behaviors still on the list
+- Run the related tests, so an earlier behavior that breaks shows up now
 - Change the implementation, not the tests: a test edited until it passes no longer checks the requirement
 - If a test itself looks wrong, stop and escalate to the user rather than editing it
-- Focus on making tests green, not on perfect code
+- Focus on making the test green, not on perfect code
 
 ### Phase 3: Refactor (Clean Up)
 
-Once all tests pass:
+Once the related tests pass:
 
 **Constraints:**
 - Improve code quality (naming, structure, duplication)
 - Keep the tests green throughout; a refactor changes structure, not behavior
-- If tests fail during refactor, revert and try again
+- If tests fail during refactor, revert and take a smaller step
+- Then return to Phase 1 for the next behavior. When the list is done, check it against the ACs and design for cases it missed: empty, invalid and boundary inputs, and dependencies that fail. Handle those too, and report anything left unhandled. Then run the full test suite and output a table of each AC and the tests that cover it
 
 ### Phase 4: Wiring Check (required for integration ACs)
 
@@ -224,36 +241,37 @@ Rules:
 /deliver docs/backlog/P2-auth-improvements.md
 > [Crafter implements with TDD]
 >
-> === PHASE 1: RED (Writing Tests) ===
-> Writing tests based on design specification...
+> === BEHAVIORS ===
+> 1. AC-1: login issues a refresh token
+> 2. AC-2: a valid refresh token returns a new access token
+> 3. AC-2: an expired refresh token is refused
 >
-> Tests written:
-> - tests/services/TokenService.test.ts (12 test cases)
-> - tests/integration/auth.test.ts (8 test cases)
+> === 1. AC-1: login issues a refresh token ===
+> RED:      failed: expected a refresh token, received undefined (exit 1)
+> GREEN:    TokenService.issue(); 1 passed (exit 0)
+> REFACTOR: none
 >
-> Running tests to confirm RED state...
-> Test run: 20 tests, 0 passed, 20 failed (RED - as expected)
+> === 2. AC-2: a valid refresh token returns a new access token ===
+> RED:      failed: expected status 200, received 404 (exit 1)
+> GREEN:    RefreshController and its route; 2 passed (exit 0)
+> REFACTOR: moved token parsing into TokenService; 2 passed (exit 0)
 >
-> === PHASE 2: GREEN (Implementation) ===
-> Writing minimal implementation to pass tests...
+> === 3. AC-2: an expired refresh token is refused ===
+> RED:      failed: expected status 401, received 200 (exit 1)
+> GREEN:    expiry check in TokenService; 3 passed (exit 0)
+> REFACTOR: none
 >
-> Implementation complete:
-> - src/services/TokenService.ts (new)
-> - src/middleware/auth.ts (modified)
-> - src/controllers/RefreshController.ts (new)
+> Coverage: AC-1 (1 test), AC-2 (2 tests)
 >
-> Running tests to confirm GREEN state...
-> Test run: 20 tests, 20 passed, 0 failed (GREEN)
->
-> === PHASE 3: REFACTOR ===
-> No refactoring needed - code is clean.
+> === PHASE 4: WIRING CHECK ===
+> Refresh route registered at startup in src/index.ts
 >
 > === PHASE 5: VERIFICATION BLOCK ===
-> Tests: `npm test` → 20 passed, 0 failed, 0 skipped
+> Tests: `npm test` → 148 passed, 0 failed, 0 skipped
 > Pre-existing failures: none
 > Build/lint: `npm run build && npm run lint` → clean
 > Docs updated: docs/specs/auth/token-refresh.md (Implementation Evidence)
-> Lands as: 3 new files, 1 modified (src/services/, src/middleware/, tests/)
+> Lands as: 4 new files, 1 modified (src/services/, src/controllers/, src/index.ts, tests/)
 >
 > Appended to docs/backlog/P2-auth-improvements.md
 > Status updated: designed → implemented
@@ -297,8 +315,9 @@ After delivery:
 
 ## Notes
 
-- Tests FIRST, then implementation
-- Minimal implementation (no gold plating)
+- One behavior at a time: its test first, then its implementation
+- Complete, clear and maintainable: solves the whole problem, edge cases included
+- No gold plating: nothing beyond the design
 - Stays within design boundaries
 - Reports implementation decisions
 - Scope discipline - only what's specified
