@@ -134,8 +134,8 @@ That split writes the tests as one batch so a person can review them before any 
 - Add the edge cases that matter: inputs, states or failures the ACs and design imply. If one comes only from the design, label it `design` instead of borrowing an AC id
 - Start with the simplest behavior that runs through the main path
 - Add to the list as you learn. Anything outside the design is escalated, not added
-- Drop a behavior if no bug would get past the tests you already have, but keep at least
-  one test for every AC
+- Skip a separate test when an existing one would catch the same bug, but keep at least one
+  test for every AC. The code still has to handle the case
 
 Output the list before starting, with the AC each behavior covers.
 
@@ -191,7 +191,7 @@ Once the related tests pass:
 - Improve code quality (naming, structure, duplication)
 - Keep the tests green throughout; a refactor changes structure, not behavior
 - If tests fail during refactor, revert and take a smaller step
-- Then return to Phase 1 for the next behavior. When the list is done, run the full test suite and output a table of each AC and the tests that cover it
+- Then return to Phase 1 for the next behavior. When the list is done, check it against the ACs and design for cases it missed: empty, invalid and boundary inputs, and dependencies that fail. Handle those too, and report anything left unhandled. Then run the full test suite and output a table of each AC and the tests that cover it
 
 ### Phase 4: Wiring Check (required for integration ACs)
 
@@ -316,7 +316,8 @@ After delivery:
 ## Notes
 
 - One behavior at a time: its test first, then its implementation
-- Minimal implementation (no gold plating)
+- Complete, clear and maintainable: solves the whole problem, edge cases included
+- No gold plating: nothing beyond the design
 - Stays within design boundaries
 - Reports implementation decisions
 - Scope discipline - only what's specified

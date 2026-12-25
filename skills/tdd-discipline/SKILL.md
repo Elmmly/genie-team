@@ -8,6 +8,8 @@ allowed-tools: Read, Write, Edit, Bash(npm test*), Bash(npm run test*), Bash(npx
 
 Write the test before the code it checks. A test written first defines the behavior and proves it was missing; a test written after tends to confirm whatever the code already does.
 
+The goal is clear, maintainable code that solves the whole problem, edge cases included. Small steps are how you get there, not a reason to stop early.
+
 ## The Cycle
 
 List the behaviors the change needs, then take them one at a time:
@@ -49,7 +51,7 @@ expect(result.allowed).toBe(true);
 
 ## Phase 2: GREEN (Minimal Implementation)
 
-- Write the least code that passes the test
+- Write the least code that passes the test. That limits this step, not the finished change: the cases still on the list get their own steps
 - Change the implementation, not the test: a test edited until it passes no longer checks the requirement
 - If a test itself looks wrong, stop and flag it rather than editing it
 - Focus on green, not perfect
@@ -62,7 +64,9 @@ expect(result.allowed).toBe(true);
 
 ## When to Stop
 
-Stop when every behavior on the list has a test that would fail without it. Before adding another, name the bug it would catch that no existing test would. If there isn't one, leave it out: every test has to be run and maintained from then on.
+The change is done when the problem is solved completely: every behavior, edge case and failure on the list is handled, and each has a test that would fail without it. Before stopping, look for cases the list missed, such as empty, invalid and boundary inputs, and a dependency that fails.
+
+This limits duplicate tests, never the cases the code handles. Before adding another test, name the bug it would catch that no existing test would. If there isn't one, leave it out: every test has to be run and maintained from then on.
 
 ## When Test-First Does Not Apply
 

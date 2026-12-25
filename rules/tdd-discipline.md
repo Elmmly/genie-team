@@ -12,6 +12,9 @@ Take one behavior at a time. Only `/deliver:tests` writes the tests as a batch, 
 2. **Green**: write the minimal implementation that makes it pass
 3. **Refactor**: improve the code while the tests stay green
 
+The finished change solves the whole problem, edge cases included, in clear, maintainable
+code. Small steps and fewer duplicate tests are no reason to leave a case unhandled.
+
 Spikes, visual layout and configuration values don't need a test first. Spike code is
 thrown away or rebuilt test-first. A bug fix starts with a test that reproduces the bug.
 
