@@ -1,14 +1,19 @@
 # TDD Discipline
 
-This project uses test-driven development for all code changes. The `tdd-discipline`
-skill has the full cycle and Arrange-Act-Assert examples for Go, Rust, C#, Java, Swift,
-Kotlin and Elixir.
+This project uses test-driven development for code changes. The `tdd-discipline` skill has
+the full cycle and says when to stop adding tests.
 
 ## Red-Green-Refactor Cycle
 
-1. **Red**: write failing tests that define the expected behavior
-2. **Green**: write the minimal implementation that makes them pass
+Take one behavior at a time, unless a command such as `/deliver` sets its own order:
+
+1. **Red**: write a test for the behavior and see it fail because the behavior is missing,
+   not because of an import error or typo
+2. **Green**: write the minimal implementation that makes it pass
 3. **Refactor**: improve the code while the tests stay green
+
+Spikes, visual layout and configuration values don't need a test first. Spike code is
+thrown away or rebuilt test-first. A bug fix starts with a test that reproduces the bug.
 
 ## Test Structure (AAA Pattern)
 

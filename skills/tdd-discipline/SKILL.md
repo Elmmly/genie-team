@@ -6,27 +6,30 @@ allowed-tools: Read, Write, Edit, Bash(npm test*), Bash(npm run test*), Bash(npx
 
 # TDD Discipline
 
-Write tests before implementation, every time. A test written first defines the behavior and proves it was missing; a test written after only confirms whatever the code already does.
+Write the test before the code it checks. A test written first defines the behavior and proves it was missing; a test written after tends to confirm whatever the code already does.
 
 ## The Cycle
 
+List the behaviors the change needs, then take them one at a time:
+
 ```
-RED → GREEN → REFACTOR → (repeat)
+RED → GREEN → REFACTOR → (next behavior)
 ```
 
-## Phase 1: RED (Write Failing Tests)
+Work in small steps because each one teaches you something about the design. Writing every test up front means guessing that design, and it tends to produce tests for cases that turn out not to matter. Add cases to the list as you find them.
 
-Write all the tests for the change before any implementation code.
+Some commands set their own order. `/deliver` and `/deliver:tests` write the tests for the whole change first, and `/deliver:tests` then stops so a person can review them. Follow the command when you are running one.
 
-**Requirements:**
-- Tests define expected behavior from requirements/design
-- Use Arrange-Act-Assert (AAA) pattern
-- Run the tests and confirm they fail, so you know each one can detect the missing behavior
-- Leave implementation for the next phase
+## Phase 1: RED (Write a Failing Test)
 
-**AAA Pattern by Language:**
+- Write a test for the next behavior, at the lowest level that can prove it
+- Use the Arrange-Act-Assert (AAA) pattern
+- Run it and confirm it fails because the behavior is missing. An import error, a typo or broken setup is not a red: fix that and run it again
+- If the code under test doesn't exist yet, add an empty stub so the test reaches its assertion. If the command you are running forbids stubs, say that the test fails only because the code is missing
+- If it passes straight away, find out why. Either the behavior already exists or the test can't detect it
 
-**TypeScript (Jest/Vitest):**
+**AAA pattern**, the same in any language:
+
 ```typescript
 // Arrange
 const user = createTestUser({ role: 'admin' });
@@ -39,146 +42,52 @@ const result = await authService.validateAccess(request);
 expect(result.allowed).toBe(true);
 ```
 
-**Go:**
-```go
-// Arrange
-user := createTestUser(t, "admin")
-req := mockRequest(user.ID)
-
-// Act
-result, err := authService.ValidateAccess(req)
-
-// Assert
-require.NoError(t, err)
-assert.True(t, result.Allowed)
-```
-
-**Rust:**
-```rust
-// Arrange
-let user = create_test_user(Role::Admin);
-let request = mock_request(user.id);
-
-// Act
-let result = auth_service.validate_access(&request).unwrap();
-
-// Assert
-assert!(result.allowed);
-```
-
-**C# (xUnit):**
-```csharp
-// Arrange
-var user = CreateTestUser(role: "admin");
-var request = MockRequest(userId: user.Id);
-
-// Act
-var result = await _authService.ValidateAccess(request);
-
-// Assert
-Assert.True(result.Allowed);
-```
-
-**Java (JUnit 5):**
-```java
-// Arrange
-var user = createTestUser("admin");
-var request = mockRequest(user.getId());
-
-// Act
-var result = authService.validateAccess(request);
-
-// Assert
-assertThat(result.isAllowed()).isTrue();
-```
-
-**Swift (XCTest):**
-```swift
-// Arrange
-let user = createTestUser(role: .admin)
-let request = mockRequest(userId: user.id)
-
-// Act
-let result = try await authService.validateAccess(request)
-
-// Assert
-XCTAssertTrue(result.allowed)
-```
-
-**Kotlin (JUnit 5):**
-```kotlin
-// Arrange
-val user = createTestUser(role = "admin")
-val request = mockRequest(userId = user.id)
-
-// Act
-val result = authService.validateAccess(request)
-
-// Assert
-assertThat(result.allowed).isTrue()
-```
-
-**Elixir (ExUnit):**
-```elixir
-# Arrange
-user = create_test_user(role: :admin)
-request = mock_request(user_id: user.id)
-
-# Act
-result = AuthService.validate_access(request)
-
-# Assert
-assert {:ok, %{allowed: true, role: :admin}} = result
-```
-
-**AAA Rules:**
-- Separate phases with blank lines
+- Separate the sections with blank lines
 - One action per test
 - Specific assertions (not just "not null")
 - No conditional logic in tests
 
 ## Phase 2: GREEN (Minimal Implementation)
 
-Once the tests are confirmed failing:
-
-- Write minimal code to pass tests
-- Change the implementation, not the tests: a test edited until it passes no longer checks the requirement
+- Write the least code that passes the test
+- Change the implementation, not the test: a test edited until it passes no longer checks the requirement
 - If a test itself looks wrong, stop and flag it rather than editing it
 - Focus on green, not perfect
 
 ## Phase 3: REFACTOR (Clean Up)
 
-Once all tests pass:
+- Improve the code while the tests stay green; a refactor changes structure, not behavior
+- If a test fails, first assume the refactor broke something: revert and take a smaller step
+- If the behavior is unchanged and the test fails only because it depends on how the code is arranged, the test is too tied to the structure. Flag it, and with agreement rewrite it to check behavior as a separate change
 
-- Improve code quality
-- Keep the tests green; a refactor changes structure, not behavior
-- If tests fail, revert and retry
+## When to Stop
+
+Stop when every behavior on the list has a test that would fail without it. Before adding another, name the bug it would catch that no existing test would. If there isn't one, leave it out: every test has to be run and maintained from then on.
+
+## When Test-First Does Not Apply
+
+- **Spikes:** explore without tests, then throw the code away or rebuild it test-first
+- **Visual layout and styling:** check these by looking at the result
+- **Configuration values:** a test that repeats the value proves nothing. Logic that reads configuration is still test-first
+
+Bug fixes are not an exception. Start with a test that reproduces the bug.
 
 ## Anti-Patterns to Catch
 
 | Pattern | Response |
 |---------|----------|
-| Writing implementation first | Stop and write the tests first |
-| Modifying tests to pass | Stop and fix the implementation instead |
-| Skipping the red phase | Stop, run the tests, and confirm they fail |
-| Complex test setup | Simplify — tests should be readable |
+| Writing implementation first | Stop and write the test first |
+| Modifying a test to make it pass | Stop and fix the implementation instead |
+| Skipping the red phase | Stop, run the test, and confirm it fails |
+| Failing for the wrong reason | Fix the test's setup until it fails on the missing behavior |
+| Complex test setup | Simplify. Hard setup often means the code under test does too much |
 
 ## Output Format
 
-When implementing with TDD, structure your work:
+For each behavior, or each batch when a command writes the tests together, report:
 
 ```
-=== PHASE 1: RED ===
-Writing tests...
-[test file changes]
-Running tests: X failed (expected)
-
-=== PHASE 2: GREEN ===
-Writing implementation...
-[implementation changes]
-Running tests: X passed
-
-=== PHASE 3: REFACTOR ===
-[any cleanup]
-Tests still passing: X passed
+RED:      [test name] failed: [failure reason] (exit [code])
+GREEN:    [what was implemented]; [N] passed (exit [code])
+REFACTOR: [cleanup, or none]; [N] passed (exit [code])
 ```
